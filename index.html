@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0875b9"><link rel="manifest" href="manifest.webmanifest">
+<title>Portal escolar · Demo</title>
+<style>
+:root{--blue:#0875b9;--deep:#07558a;--pale:#eaf5fc;--ink:#16364b;--muted:#657b89}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--blue);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0002}
+.brand{font-size:20px;font-weight:750;letter-spacing:.2px}.sub{font-size:12px;opacity:.9;margin-top:3px}
+.demo{display:inline-block;background:#eaf5fc;color:#07558a;border:1px solid #c8e3f4;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:700;margin-top:10px;letter-spacing:.25px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.panel{background:white;border-radius:9px;padding:16px;margin:10px 0;box-shadow:0 1px 4px #17364b12;border:1px solid #e6edf2}
+h1{font-size:23px;margin:5px 0 14px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.login{min-height:100vh;background:var(--blue);color:white;padding:12vh 24px 30px;text-align:center}.login .logo{font-size:27px;font-weight:750;margin:20px 0 55px}.steps{display:flex;justify-content:space-around;font-size:12px;margin-bottom:48px}.steps span{display:block;font-size:25px;margin-bottom:8px}
+input,textarea,button{font:inherit}input,textarea{width:100%;padding:14px;border:1px solid #cbd8e0;border-radius:10px;background:white;color:#17364b;margin:8px 0 12px}textarea{min-height:120px;resize:vertical}
+.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:13px 16px;font-weight:650;width:100%;cursor:pointer}.btn.outline{background:transparent;border:1px solid currentColor}.login input{background:transparent;border:0;border-bottom:2px solid #ffffffaa;border-radius:0;color:white}.login input::placeholder{color:#d2e8f7}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;overflow:auto;border-top:1px solid #dce5eb;z-index:4;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-width:64px;border:0;background:white;color:#627786;padding:10px 4px 8px;font-size:10px}nav button b{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--blue);font-weight:750}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f4}.row:last-child{border:0}.pill{font-size:11px;background:var(--pale);color:var(--deep);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow:auto;margin:8px 0 15px}.tabs button{border:1px solid #d8e3ea;background:white;border-radius:6px;padding:9px 13px;white-space:nowrap;color:var(--ink)}.tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.notice{border-left:4px solid #e0a12a;background:#fff8e9;padding:14px;border-radius:8px;line-height:1.5}.schedule{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:11px}.schedule th{background:var(--blue);color:white;padding:9px 3px;border-radius:7px}.schedule td{background:#edf5fa;padding:8px 4px;border-radius:7px;vertical-align:top;overflow-wrap:anywhere}.schedule td:first-child{background:#dcebf5;font-weight:700;width:35px}.small{font-size:11px;color:var(--muted);display:block;margin-top:4px}.success{background:#e8f6ed;color:#21643a;padding:11px;border-radius:9px;margin-top:10px;font-size:13px}.warning{background:#fff3dc;color:#805300;padding:10px;border-radius:9px;font-size:12px;margin-top:10px}
+.hidden{display:none!important}.profile{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:50%;background:#d7edfb;color:var(--blue);display:grid;place-items:center;font-size:24px}
+@media(min-width:650px){nav{position:sticky;top:74px;bottom:auto;justify-content:center}nav button{max-width:130px}main{padding-top:22px}}
+</style></head>
+<body>
+<section id="login" class="login">
+ <div class="logo">◉ Portal escolar</div><div class="steps"><div><span>☎</span>Teléfono</div><div><span>⌑</span>Código</div><div><span>♙</span>Contraseña</div></div>
+ <div id="stepTitle" style="text-align:left;font-size:20px;margin-bottom:18px">Escribe el teléfono de acceso</div>
+ <input id="loginInput" placeholder="Teléfono" inputmode="numeric" autocomplete="off">
+ <button class="btn outline" id="loginNext">Continuar</button>
+ <div class="demo">PROTOTIPO PERSONAL · NO OFICIAL</div>
+ <p class="muted" style="color:#e0f1fc;margin-top:38px">Prototipo personal sin conexión con Abalar, la Xunta ni el centro educativo.</p>
+</section>
+<div id="app" class="hidden">
+<header><div class="brand">Portal escolar</div><div class="sub">IES Concepción Arenal · Área do alumnado</div><div class="demo">PROTOTIPO PERSONAL · NO OFICIAL</div></header>
+<main id="content"></main>
+<nav id="nav">
+<button data-page="inicio" class="active"><b>⌂</b>Inicio</button><button data-page="notas"><b>▤</b>Notas</button><button data-page="faltas"><b>▣</b>Faltas</button><button data-page="avisos"><b>⚑</b>Avisos</button><button data-page="horario"><b>◷</b>Horario</button><button data-page="centro"><b>⌖</b>O centro</button><button data-page="mensajes"><b>✉</b>Mensaxería</button><button data-page="tutorias"><b>☏</b>Titorías</button>
+</nav></div>
+<script>
+const $=s=>document.querySelector(s);let step=0;
+$('#loginNext').onclick=()=>{const v=$('#loginInput').value.trim();if(step===0){if(v!=='603600616'){alert('Número no válido para esta demo.');return}step=1;$('#stepTitle').textContent='Introduce el código de acceso';$('#loginInput').value='';$('#loginInput').placeholder='Código';$('#loginInput').inputMode='text'}
+else if(step===1){if(!v){alert('Escribe cualquier código para continuar.');return}step=2;$('#stepTitle').textContent='Introduce la contraseña de la demo';$('#loginInput').value='';$('#loginInput').placeholder='Contraseña';$('#loginInput').type='password'}
+else{if(v!=='Tuputamadre69'){alert('Contraseña incorrecta.');return}$('#login').classList.add('hidden');$('#app').classList.remove('hidden');render('inicio')}};
+const days=['Lun','Mar','Mié','Jue','Vie'];
+const timetable=[
+['Inglés profesional','Muestreo y operaciones unitarias','Muestreo y operaciones unitarias','Muestreo y operaciones unitarias','Digitalización aplicada','Química aplicada','Química aplicada','Química aplicada'],
+['Sostenibilidad','Itinerario personal para la empleabilidad','Pruebas fisicoquímicas','Pruebas fisicoquímicas','Inglés profesional','Almacenamiento y gestión de muestras','Química aplicada','Química aplicada'],
+['Pruebas fisicoquímicas','Pruebas fisicoquímicas','Itinerario personal para la empleabilidad','Operaciones de laboratorio','Operaciones de laboratorio','Operaciones de laboratorio','',''],
+['Seguridad y prevención','Almacenamiento y gestión de muestras','Almacenamiento y gestión de muestras','Química aplicada','Itinerario personal para la empleabilidad','Itinerario personal para la empleabilidad','',''],
+['Seguridad y prevención','Seguridad y prevención','Operaciones de laboratorio','Operaciones de laboratorio','Química aplicada','Química aplicada','','']
+];
+const teachers={'Química aplicada':'Rocío Pérez Porta','Inglés profesional':'Fernando García Casal','Muestreo y operaciones unitarias':'Cecilia Vigo Sueiras','Pruebas fisicoquímicas':'Marta Varela Castro','Itinerario personal para la empleabilidad':'Diego Fernández López','Operaciones de laboratorio':'Laura Méndez Rivas','Almacenamiento y gestión de muestras':'Javier Rodríguez Soto','Seguridad y prevención':'Ana López Barreiro','Sostenibilidad':'Paula Castro Núñez','Digitalización aplicada':'Lucía Fernández Vázquez'};
+const dates=['27/10/2025','17/11/2025'];const absences=dates.map((d,i)=>({date:d,day:'Lunes',classes:timetable[0].filter(Boolean),text:''}));
+function shell(title,html){$('#content').innerHTML=`<h1>${title}</h1>${html}`}
+function render(page){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+if(page==='inicio')shell('Bo día, Antón',`<div class="panel profile"><div class="avatar">👤</div><div><b>Antón Salido Carballo</b><div class="muted">1º Ciclo Medio de Laboratorio</div></div></div><div class="panel"><h2>Resumo</h2><div class="row"><span>Calificacións</span><span class="pill">Sen publicar</span></div><div class="row"><span>Faltas rexistradas</span><b>2 días</b></div><div class="row"><span>Último comunicado</span><span class="pill">Centro</span></div></div><div class="panel"><h2>Información</h2><p class="muted">Esta aplicación es una simulación independiente. No consulta datos académicos reales.</p></div>`);
+if(page==='notas')shell('Calificacións',`<div class="tabs" id="gradeTabs">${['1ª avaliación','2ª avaliación','3ª avaliación','Ordinaria','Extraordinaria'].map((x,i)=>`<button class="${i===0?'active':''}" data-i="${i}">${x}</button>`).join('')}</div><div class="panel" id="gradeInfo"><h2>1ª avaliación</h2><p class="muted">As cualificacións aínda non están dispoñibles nesta demo.</p><span class="pill">Sen publicar</span></div>`);
+if(page==='faltas')shell('Faltas de asistencia',`<p class="muted">Rexistros de exemplo · datas do curso 2025/2026</p>${absences.map((a,i)=>`<div class="panel"><div class="row"><div><b>${a.date}</b><div class="muted">${a.day} · Falta de asistencia</div></div><span class="pill">Por xustificar</span></div><div class="muted">${a.classes.join(' · ')}</div><button class="btn" style="margin-top:12px" onclick="justify(${i})">Escribir xustificación (demo)</button><div id="just${i}"></div></div>`).join('')}`);
+if(page==='avisos')shell('Avisos e incidencias',`<div class="panel"><div class="muted">Comunicado do centro · 08/12/2026</div><h2>Uso adecuado das instalacións sanitarias</h2><div class="notice">O centro lembra a todo o alumnado a importancia de facer un uso responsable dos baños, manter as instalacións limpas e respectar o material común. Solicitamos que se eviten xogos, pintadas ou calquera comportamento que poida causar danos. Grazas pola colaboración.</div><div class="muted" style="margin-top:12px">Aviso ficticio creado para esta demostración.</div></div>`);
+if(page==='horario')shell('Horario de clase',`<div class="panel"><p class="muted">Horario recreado a partir de la fotografía facilitada. Profesorado de ejemplo salvo Química aplicada.</p><div style="overflow:auto"><table class="schedule"><thead><tr><th>Hora</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${Array.from({length:8},(_,r)=>`<tr><td>${r+1}</td>${timetable.map(day=>`<td>${day[r]||'—'}${day[r]?`<span class="small">${teachers[day[r]]||''}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
+if(page==='centro')shell('O centro',`<div class="panel"><h2>IES Concepción Arenal</h2><p>Rúa Cuntis, s/n<br>15403 Ferrol, A Coruña</p><p class="muted">Información del centro incluida como referencia en esta demo.</p></div>`);
+if(page==='mensajes')shell('Mensaxería',`<div class="panel"><h2>Bandexa de mensaxería</h2><p class="muted">Este apartado representa el acceso a la mensajería. No está conectado a ninguna cuenta ni permite enviar mensajes reales.</p></div>`);
+if(page==='tutorias')shell('Titorías',`<div class="panel"><h2>Nova mensaxe para Rocío Pérez Porta</h2><label class="muted">Asunto</label><input id="subject" placeholder="Asunto da mensaxe"><label class="muted">Mensaxe</label><textarea id="message" placeholder="Escribe aquí a túa mensaxe..."></textarea><button class="btn" onclick="sendTutor()">Gardar na demo</button><div id="tutorResult"></div><div class="warning">Simulación local: el mensaje no se envía a la profesora.</div></div>`);
+}
+function justify(i){const el=$('#just'+i);el.innerHTML=`<textarea id="reason${i}" placeholder="Escribe el motivo de la falta..."></textarea><button class="btn" onclick="saveJust(${i})">Guardar en la demo</button><div class="warning">La justificación queda guardada solo en este dispositivo; no se comunica al centro.</div>`}
+function saveJust(i){const t=$('#reason'+i).value.trim();if(!t){alert('Escribe una justificación.');return}absences[i].text=t;localStorage.setItem('demo-just-'+i,t);$('#just'+i).innerHTML='<div class="success">Justificación guardada en este dispositivo.</div>'}
+function sendTutor(){const s=$('#subject').value.trim(),m=$('#message').value.trim();if(!s||!m){alert('Completa el asunto y el mensaje.');return}localStorage.setItem('demo-tutor',JSON.stringify({s,m}));$('#tutorResult').innerHTML='<div class="success">Mensaje guardado en este dispositivo.</div>'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>render(b.dataset.page));
+document.addEventListener('click',e=>{if(e.target.matches('#gradeTabs button')){document.querySelectorAll('#gradeTabs button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');const t=['1ª avaliación','2ª avaliación','3ª avaliación','Ordinaria','Extraordinaria'][+e.target.dataset.i];$('#gradeInfo').innerHTML=`<h2>${t}</h2><p class="muted">As cualificacións aínda non están dispoñibles nesta demo.</p><span class="pill">Sen publicar</span>`}});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
