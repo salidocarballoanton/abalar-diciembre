@@ -1,10 +1,10 @@
 {
-  "name": "Portal escolar · Demo",
-  "short_name": "Portal Demo",
+  "name": "Abalar Escolar · IES Concepción Arenal",
+  "short_name": "Abalar Escolar",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f3f6f8",
-  "theme_color": "#0875b9",
+  "background_color": "#f3f6f9",
+  "theme_color": "#1267a5",
   "icons": [
     {
       "src": "icons/icon-192.png",
